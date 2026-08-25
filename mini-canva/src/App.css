@@ -1,0 +1,276 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.editor {
+  display: grid;
+
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+
+  height: calc(100vh - 70px);
+
+  overflow: hidden;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.Sidebar {
+  width: 220px;
+  height: 100%;
+
+  box-sizing: border-box;
+
+  border-right: 1px solid #ddd;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 12px 8px;
+
+  background-color: #ffffff;
+}
+
+
+/* ================================
+   CANVA AREA
+================================ */
+.canvas-section {
+  min-width: 0;
+  min-height: 0;
+
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.canvas-area {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+
+/* ================================
+   CANVA
+================================ */
+
+.canvas {
+  width: 90%;
+  max-width: 900px;
+
+  aspect-ratio: 16 / 9;
+
+  position: relative;
+
+  background-color: white;
+
+  border: 1px solid #ccc;
+
+  overflow: hidden;
+}
+
+/* ================================
+   NEW PAGE LINK
+================================ */
+
+.new-page-link {
+  flex-shrink: 0;
+
+  margin: 12px 0;
+
+  padding: 6px 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: #4f46e5;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+
+.new-page-link:hover {
+  background-color: #443c9c;
+  color: #ffffff;
+}
+
+/* ================================
+   PROPERTIES
+================================ */
+
+.properties {
+  width: 220px;
+  height: 100%;
+
+  box-sizing: border-box;
+
+  border-left: 1px solid #ddd;
+
+  background-color: #f8f8f8;
+
+  padding: 20px 16px;
+}
+
+
+/* ================================
+   PROPERTIES TITLE
+================================ */
+
+.properties h3 {
+  margin: 0 0 25px 0;
+
+  font-size: 16px;
+}
+
+
+/* ================================
+   PROPERTY GROUP
+================================ */
+
+.property-group {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 18px;
+}
+
+
+/* ================================
+   LABEL
+================================ */
+
+.property-group label {
+  font-size: 13px;
+
+  margin-bottom: 7px;
+}
+
+
+/* ================================
+   INPUT
+================================ */
+
+.property-group input {
+  width: 100%;
+
+  height: 36px;
+
+  box-sizing: border-box;
+
+  padding: 8px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 5px;
+
+  font-size: 14px;
+}
+
+/* =================================
+   DARK MODE - ENTIRE APPLICATION
+================================= */
+
+.app.dark {
+  background-color: #181818;
+  color: white;
+}
+
+
+/* Editor background */
+
+.app.dark .editor {
+  background-color: #181818;
+}
+
+
+/* Canva workspace background */
+
+.app.dark .canvas-area {
+  background-color: #181818;
+}
+
+
+/* Properties panel */
+
+.app.dark .properties {
+  background-color: #242424;
+  color: white;
+
+  border-left: 1px solid #444;
+}
+
+
+/* Properties text */
+
+.app.dark .properties h3,
+.app.dark .properties label,
+.app.dark .properties p {
+  color: white;
+}
+
+
+/* Properties inputs */
+
+.app.dark .properties input {
+  background-color: #333;
+  color: white;
+
+  border: 1px solid #555;
+}
+
+
+/* Sidebar */
+
+.app.dark .Sidebar {
+  background-color: #242424;
+
+  border-right: 1px solid #444;
+}
+
+
+/* Sidebar buttons */
+
+.app.dark .tool-btn {
+  color: white;
+}
+
+
+/* Canva itself stays WHITE */
+
+.app.dark .canvas {
+  background-color: white;
+
+  border-color: #555;
+}

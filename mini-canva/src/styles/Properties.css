@@ -1,0 +1,297 @@
+.properties {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  margin: 0;
+}
+
+.properties h3 {
+  margin: 0 0 28px 0;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   EACH PROPERTY
+========================= */
+
+.property-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-bottom: 18px;
+}
+
+
+/* =========================
+   LABEL
+========================= */
+
+.property-group label {
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1;
+}
+
+
+/* =========================
+   NUMBER INPUT
+========================= */
+
+.property-group input[type="number"] 
+{
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.property-group input[type="number"]:focus {
+  border-color: #4c6fff;
+}
+
+
+/* =========================
+   COLOR
+========================= */
+
+.color-input {
+  width: 48px !important;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+/* =========================
+   NO SELECTION
+========================= */
+
+.no-selection 
+{
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+.app.dark .properties 
+{
+  background-color: #1f1f1f;
+  border-left-color: #444;
+  color: white;
+}
+
+.app.dark .property-group input[type="number"] 
+{
+  background-color: #2a2a2a;
+  color: white;
+  border-color: #555;
+}
+
+.app.dark .property-group input[type="number"]:focus 
+{
+  border-color: #7c8cff;
+}
+
+.app.dark .color-input 
+{
+  border-color: #555;
+}
+
+.app.dark .no-selection 
+{
+  color: #aaa;
+}
+
+/* =========================
+   TEXT PROPERTIES
+========================= */
+
+.text-properties {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid #ddd;
+}
+
+.text-properties h4 {
+  margin: 0 0 18px 0;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   BOLD / ITALIC BUTTONS
+========================= */
+
+.text-style-buttons {
+  display: flex;
+
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.style-btn {
+  width: 38px;
+  height: 34px;
+
+  border: 1px solid #ccc;
+  border-radius: 5px;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 16px;
+}
+
+.style-btn:hover {
+  background: #f2f2f2;
+}
+
+.style-btn.active {
+  background: #e5edff;
+
+  border-color: #4c6fff;
+}
+
+/* =========================
+   LAYER PROPERTIES
+========================= */
+
+.layer-properties {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid #ddd;
+}
+
+.layer-properties h4 {
+  margin: 0 0 15px 0;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   LAYER DROPDOWN
+========================= */
+
+.layer-properties {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid #ddd;
+}
+
+.layer-properties h4 {
+  margin: 0 0 10px 0;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.layer-select {
+  width: 100%;
+  height: 36px;
+
+  box-sizing: border-box;
+
+  padding: 6px 10px;
+
+  border: 1px solid #ccc;
+  border-radius: 5px;
+
+  background: white;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.layer-select:focus {
+  outline: none;
+
+  border-color: #4c6fff;
+}
+
+.layer-select:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+.app.dark .layer-properties {
+  border-top-color: #444;
+}
+
+.app.dark .layer-select {
+  background: #2a2a2a;
+
+  color: white;
+
+  border-color: #555;
+}
+
+.app.dark .layer-select:focus {
+  border-color: #7c8cff;
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.property-group select {
+  width: 100%;
+  height: 34px;
+
+  box-sizing: border-box;
+
+  padding: 5px 8px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 4px;
+
+  background: white;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+

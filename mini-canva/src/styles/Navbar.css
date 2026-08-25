@@ -1,0 +1,205 @@
+.navbar {
+  height: 70px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 24px;
+
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+
+  border-bottom: 1px solid var(--border);
+}
+
+#h1{
+  color: #ea2a76;
+}
+
+.navbar-list {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.nav-button {
+  background: none;
+
+  border: none;
+
+  color: var(--purple);
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+
+.nav-button:hover {
+  text-decoration: underline;
+}
+
+.app.dark .navbar {
+  background-color: #181818;
+  color: white;
+
+  border-bottom: 1px solid #444;
+}
+
+/* =====================================
+   SAVE BUTTON (outlined teal)
+===================================== */
+
+.saved-btn {
+  padding: 8px 16px;
+
+  border: 1.5px solid var(--teal-mid);
+
+  border-radius: var(--radius);
+
+  background-color: var(--teal-light);
+
+  color: var(--teal);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.saved-btn:hover {
+  background-color: #cdeee0;
+}
+
+
+/* Second saved-btn (Saved page link) gets blue instead */
+
+.navbar-list .saved-btn ~ .saved-btn {
+  border-color: var(--blue-mid);
+
+  background-color: var(--blue-light);
+
+  color: var(--blue);
+}
+
+.navbar-list .saved-btn ~ .saved-btn:hover {
+  background-color: #cfe4f8;
+}
+
+
+/* =====================================
+   DOWNLOAD BUTTON (filled purple)
+===================================== */
+
+.download-btn {
+  padding: 9px 18px;
+
+  border: none;
+
+  border-radius: var(--radius);
+
+  background-color: var(--purple);
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.download-btn:hover {
+  background-color: #443c9c;
+}
+
+
+/* SAVED DESIGN ITEM */
+
+.saved-design {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px;
+
+  border-bottom:
+    1px solid var(--border);
+}
+
+
+.saved-design:last-child {
+  border-bottom: none;
+}
+
+
+.saved-info {
+  flex: 1;
+}
+
+
+.saved-info strong {
+  display: block;
+
+  font-size: 14px;
+}
+
+
+.saved-info small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 11px;
+
+  color: var(--gray-600);
+}
+
+
+.saved-design button {
+
+  border: none;
+
+  padding: 5px 8px;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  background: var(--gray-50);
+}
+
+
+.saved-design button:hover {
+  background: var(--gray-100);
+}
+
+
+.saved-design .delete-saved {
+  color: var(--red);
+}
+
+
+.no-saved {
+
+  text-align: center;
+
+  color: var(--gray-600);
+
+  padding: 15px;
+
+  margin: 0;
+}

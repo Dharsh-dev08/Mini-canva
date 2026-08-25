@@ -1,0 +1,54 @@
+:root {
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-mid: #7F77DD;
+
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --blue-mid: #378ADD;
+
+  --coral: #993C1D;
+  --coral-light: #FAECE7;
+  --coral-mid: #D85A30;
+
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --teal-mid: #1D9E75;
+
+  --pink: #993556;
+  --pink-light: #FBEAF0;
+  --pink-mid: #D4537E;
+
+  --amber: #854F0B;
+  --amber-light: #FAEEDA;
+  --amber-mid: #EF9F27;
+
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --red-mid: #E24B4A;
+
+  --gray-50: #F1EFE8;
+  --gray-100: #D3D1C7;
+  --gray-600: #5F5E5A;
+  --gray-800: #2C2C2A;
+
+  --border: #E4E1D8;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}

@@ -1,0 +1,20 @@
+.theme-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--amber-mid);
+    border-radius: var(--radius);
+    background-color: var(--amber-light);
+    color: var(--amber);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+    background-color: #f6dfae;
+    transform: scale(1.03);
+}
+
+.theme-btn:active {
+    transform: scale(0.96);
+}
