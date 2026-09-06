@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback} from "react";
 
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
+
 import NavBar from "./components/Navbar";
 import SideBar from "./components/Sidebar";
 import Canva from "./components/Canva";
@@ -10,6 +13,7 @@ import "./App.css";
 
 
 function App() {
+
 
   /* ================================
      CANVAS SHAPES
@@ -395,7 +399,7 @@ useEffect(() => {
   const [darkMode, setDarkMode] =
     useState(false);
 
-
+  const [designTitle, setDesignTitle] = useState("Untitled Design");
   /* ================================
      PAGE
   ================================= */
@@ -566,7 +570,75 @@ useEffect(() => {
     );
   }
 
+  /* ================================
+     DOWNLOAD PDF
+  ================================= */
+    function downloadPDF() {
 
+      const canvasElement =
+        document.querySelector(".canvas");
+
+      if (!canvasElement) {
+        alert("Canvas not found.");
+        return;
+      }
+
+      html2canvas(canvasElement, {
+        backgroundColor: "#ffffff",
+        scale: 2,
+        useCORS: true,
+
+        ignoreElements: (element) =>
+          element.classList?.contains(
+            "selection-border"
+          )
+
+      }).then((canvas) => {
+
+        const imageData =
+          canvas.toDataURL("image/png");
+
+        const title =
+          designTitle.trim() || "Untitled Design";
+
+        const titleHeight = 60;
+
+        const pdf = new jsPDF({
+          orientation: "landscape",
+          unit: "px",
+          format: [
+            canvas.width,
+            canvas.height + titleHeight
+          ]
+        });
+
+        // PDF title
+        pdf.setFontSize(24);
+
+        pdf.text(
+          title,
+          canvas.width / 2,
+          35,
+          {
+            align: "center"
+          }
+        );
+
+        // Canva design
+        pdf.addImage(
+          imageData,
+          "PNG",
+          0,
+          titleHeight,
+          canvas.width,
+          canvas.height
+        );
+
+        // File name
+        pdf.save(`${title}.pdf`);
+
+      });
+    }
   /* ================================
      SAVED DESIGNS PAGE
   ================================= */
@@ -603,6 +675,9 @@ useEffect(() => {
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         onSave={saveDesign}
+        onUndo={undo}
+        onRedo={redo}
+        onDownloadPDF={downloadPDF}
       />
 
 
@@ -630,6 +705,15 @@ useEffect(() => {
         {/* CENTER - CANVA */}
 
         <div className="canvas-section">
+
+            <input
+            type="text"
+            className="design-title"
+            value={designTitle}
+            onChange={(e) =>
+              setDesignTitle(e.target.value)
+            }
+          />
 
           <div className="canvas-area">
 

@@ -14,6 +14,7 @@ function Canvas({
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartShapes, setDragStartShapes] = useState(null);
   const fileInputRef = useRef(null);
+
     useEffect(() => {
 
     if (tool === "image") {
@@ -32,6 +33,7 @@ function Canvas({
 
     // Don't create if we click
     // an existing object
+    console.log("TOOL:", tool);
     if (e.target !== e.currentTarget) {
       return;
     }
@@ -48,7 +50,7 @@ function Canvas({
 
 
     const newShape = {
-
+      
       id: Date.now(),
 
       type: tool,
@@ -68,6 +70,7 @@ function Canvas({
           : tool === "circle"
           ? 150
           : 100,
+      rotation: 45,
 
       text: "",
       // TEXT PROPERTIES
@@ -78,9 +81,7 @@ function Canvas({
         textAlign: "left",
         textColor: "#000000",
 
-      color: "#ffffff",
-
-      rotation: 0
+      color: "#ffffff"
     };
 
 
@@ -93,6 +94,7 @@ function Canvas({
     setSelectedShapes([
       newShape.id
     ]);
+    console.log("NEW SHAPE:", newShape);
   }
 
 
@@ -304,7 +306,7 @@ function handleMouseUp() {
     
 
     <div
-
+      
       className="canvas"
 
       onClick={createShape}
@@ -351,15 +353,17 @@ function handleMouseUp() {
 
 
           style={{
+            position: "absolute",  
 
             left: shape.x,
-
             top: shape.y,
-
             width: shape.width,
-
             height: shape.height,
+
             zIndex: index + 1,
+            transform: `rotate(${shape.rotation || 0}deg)`,
+            transformOrigin: "center center",
+
             backgroundColor:
               shape.type === "rectangle" ||
               shape.type === "circle"

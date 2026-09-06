@@ -10,7 +10,8 @@ function NavBar({
   setDarkMode,
   onSave,
   onUndo,
-  onRedo
+  onRedo,
+  onDownloadPDF
 }) {
 
   return (
@@ -43,7 +44,10 @@ function NavBar({
         </button>
 
 
-        <button className="download-btn">
+        <button
+          className="download-btn"
+          onClick={onDownloadPDF}
+        >
           Download PDF
         </button>
 

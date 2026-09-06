@@ -274,3 +274,25 @@ body,
 
   border-color: #555;
 }
+
+.design-title {
+  width: 80%;
+  max-width: 900px;
+  margin: 0 auto 12px auto;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  color: var(--text);
+
+  text-align: center;
+}
+
+.design-title:focus {
+  border-bottom: 1px solid var(--border);
+}
